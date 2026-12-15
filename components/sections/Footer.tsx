@@ -1,14 +1,15 @@
 import { ContentText, GroupPlaceholderTag } from "@/components/ContentText";
 import { LogoMark } from "@/components/art/LogoMark";
 import { home } from "@/content/home";
-import { val } from "@/lib/placeholder";
+import { val, type Field } from "@/lib/placeholder";
 
 /** Page footer; shares the contact section's evergreen ground so the two read as one block. */
 export function Footer() {
   const { footer, site } = home;
-  const links = [
-    { label: "LinkedIn", f: site.linkedin },
-    { label: "GitHub", f: site.github },
+  const links: { label: string; f: Field<string> }[] = [
+    { label: "Price audits", f: "/price-audits" },
+    ...(site.linkedin ? [{ label: "LinkedIn", f: site.linkedin }] : []),
+    ...(site.github ? [{ label: "GitHub", f: site.github }] : []),
   ];
   return (
     <footer data-surface="dark" className="bg-evergreen px-5 pb-12 md:px-[72px]">

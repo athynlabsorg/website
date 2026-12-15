@@ -1,4 +1,4 @@
-import { ph, type Field } from "@/lib/placeholder";
+import type { Field } from "@/lib/placeholder";
 
 /**
  * All homepage copy (spec §8.2). `ph(...)` marks placeholder content that must be
@@ -14,8 +14,9 @@ export type HomeContent = {
     bookingUrl: Field<string>;
     email: Field<string>;
     legalName: Field<string>;
-    linkedin: Field<string>;
-    github: Field<string>;
+    /** Optional: the footer shows only the links that exist. */
+    linkedin?: Field<string>;
+    github?: Field<string>;
   };
   nav: { links: Link[]; cta: string };
   hero: {
@@ -32,17 +33,6 @@ export type HomeContent = {
     accent: string;
     note: string;
     cards: { icon: ServiceIconName; tone: "light" | "evergreen"; title: string; body: string }[];
-  };
-  work: {
-    heading: string;
-    accent: string;
-    note: string;
-    cases: {
-      metric: Field<string>;
-      metricLabel: Field<string>;
-      sector: Field<string>;
-      summary: Field<string>;
-    }[];
   };
   process: {
     heading: string;
@@ -73,17 +63,15 @@ export type HomeContent = {
 
 export const home: HomeContent = {
   site: {
-    bookingUrl: ph("https://cal.com/athynlabs/intro"),
-    email: ph("hello@athynlabs.com"),
-    legalName: ph("Athyn Labs Inc."),
-    linkedin: ph("https://www.linkedin.com/"),
-    github: ph("https://github.com/"),
+    bookingUrl: "mailto:fodilu@athynlabs.com",
+    email: "fodilu@athynlabs.com",
+    legalName: "Athyn Labs",
   },
   nav: {
     links: [
-      { label: "Work with us", href: "#services" },
-      { label: "The lab", href: "#lab" },
-      { label: "About", href: "#about" },
+      { label: "Work with us", href: "/#services" },
+      { label: "The lab", href: "/#lab" },
+      { label: "About", href: "/#about" },
     ],
     cta: "Start a project",
   },
@@ -122,31 +110,6 @@ export const home: HomeContent = {
       },
     ],
   },
-  work: {
-    heading: "Selected",
-    accent: "work.",
-    note: "A few recent projects. Some clients prefer to stay unnamed, so we describe them by industry.",
-    cases: [
-      {
-        metric: ph("40%"),
-        metricLabel: ph("less time on manual intake"),
-        sector: ph("Insurance brokerage, Ontario"),
-        summary: ph("An intake agent that reads claim documents and fills in case files for the team to review."),
-      },
-      {
-        metric: ph("6 wks"),
-        metricLabel: ph("from kickoff to launch"),
-        sector: ph("Municipal government, Canada"),
-        summary: ph("A resident-facing service portal that replaced a paper form process for permit requests."),
-      },
-      {
-        metric: ph("3×"),
-        metricLabel: ph("faster weekly reporting"),
-        sector: ph("Logistics company, North America"),
-        summary: ph("An internal dashboard and reporting pipeline that pulls shipment data from four systems into one view."),
-      },
-    ],
-  },
   process: {
     heading: "How a project",
     accent: "goes.",
@@ -172,16 +135,10 @@ export const home: HomeContent = {
     greeting: "hi, I’m Fodilu",
     heading: "The engineer you’ll actually",
     accent: "work with.",
-    photo: ph<`/${string}` | null>(null),
+    photo: null,
     initials: "FA",
-    bio: ph(
-      "I’ve spent years building software for companies across Canada. Athyn Labs is where I take on client work and grow our own products. When you hire us, I’m the one on your calls and in your codebase.",
-    ),
-    credentials: [
-      { figure: ph("8+ yrs"), label: ph("shipping production software") },
-      { figure: ph("20+"), label: ph("client projects delivered") },
-      { figure: "CA", label: "incorporated, contract-ready" },
-    ],
+    bio: "I’m a software engineer in Toronto. Athyn Labs is my studio, where I take on client work and build our own products. When you hire us, I’m the one on your calls and in your codebase.",
+    credentials: [],
   },
   lab: {
     kicker: "out in the lab…",
@@ -194,7 +151,7 @@ export const home: HomeContent = {
         body: "An AI clinic assistant that sits in on patient visits and writes the chart, notes and insurance forms. Clinicians get their evenings back.",
       },
       {
-        name: ph("Agent Review"),
+        name: "Agent Review",
         status: "at base camp",
         body: "A second pair of eyes for your AI agents. It watches them in production and tells you what they did, and where they slipped.",
       },
@@ -208,7 +165,7 @@ export const home: HomeContent = {
   contact: {
     heading: "Tell us what you’re",
     accent: "building.",
-    button: "Book a 30-minute chat",
+    button: "Email me",
     emailLead: "or email",
   },
   footer: { tagline: "Made with care in Canada." },

@@ -25,24 +25,8 @@ describe("collectPlaceholders", () => {
   it("returns nothing for fully real content", () => {
     expect(collectPlaceholders({ a: "x", b: [1, { c: null }] })).toEqual([]);
   });
-  it("covers the placeholders the spec lists in the real content", () => {
-    const paths = collectPlaceholders(home);
-    for (const p of [
-      "site.bookingUrl",
-      "site.email",
-      "site.legalName",
-      "site.linkedin",
-      "site.github",
-      "work.cases.0.metric",
-      "work.cases.2.summary",
-      "about.photo",
-      "about.bio",
-      "about.credentials.0.figure",
-      "about.credentials.1.figure",
-      "lab.products.1.name",
-    ]) {
-      expect(paths).toContain(p);
-    }
+  it("real content has no placeholders (production served them unlabelled on 2026-12-14)", () => {
+    expect(collectPlaceholders(home)).toEqual([]);
   });
   it("does not flag the true 'CA / incorporated' credential", () => {
     const paths = collectPlaceholders(home);

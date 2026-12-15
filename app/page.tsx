@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Lab } from "@/components/sections/Lab";
 import { Nav } from "@/components/sections/Nav";
 import { Process } from "@/components/sections/Process";
-import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Services } from "@/components/sections/Services";
 
 export default function Home() {
@@ -15,7 +14,6 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
-        <SelectedWork />
         <Process />
         <About />
         <Lab />

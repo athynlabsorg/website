@@ -37,6 +37,7 @@ export function About() {
         <p className="max-w-[620px] text-[19px] leading-[30px]">
           <ContentText f={about.bio} />
         </p>
+        {about.credentials.length > 0 && (
         <ul className="flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-7">
           {about.credentials.map((c, i) => (
             <li key={i} className="flex flex-col gap-1">
@@ -50,6 +51,7 @@ export function About() {
             </li>
           ))}
         </ul>
+        )}
       </div>
     </section>
   );
