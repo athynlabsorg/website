@@ -35,3 +35,17 @@ Features: 22/24 passing. Open: deploy-001, deploy-002 (need Fodilu: GitHub repo,
 Committed 2026-11-17 as 6 commits on dev (e4ff43d..bc58cee). Not pushed. last-logged: bc58cee
 NEXT PRIORITY: Fodilu sends real content (cases, bio, photo, email, booking link, socials, product name, legal name),
 then commit, push, connect Vercel per docs/runbooks/deploy.md.
+
+--- SESSION 2026-12-14 (hub: price audits + truth pass) ---
+Problem: production athynlabs.com served ph() placeholder content unlabelled (invented case studies, "8+ yrs", "20+",
+"incorporated", cal.com link that 404s). Why the VERCEL_ENV guard didn't fire is unknown (no Vercel CLI here); fixed at
+the source instead: content has zero placeholders and tests/placeholder.test.ts now fails if any come back.
+Changes: removed Selected Work section + component; About credentials hidden when empty, plain true bio, no photo;
+email/CTA -> mailto:fodilu@athynlabs.com ("Email me"); legal name "Athyn Labs"; LinkedIn/GitHub optional (dropped);
+"Agent Review" un-ph'd; nav links /#... + logo next/link so they work from subpages; new /price-audits page
+(content/price-audits.ts, copy approved by Fodilu, handoff athynlabs/handoffs/2026-12-14-price-audits-page.md),
+footer link, sitemap entry.
+Verified: tsc, eslint, vitest 31/31, VERCEL_ENV=production npm run build PASS, next start: / and /price-audits 200,
+no placeholder strings served, smoke PASS. Not checked visually (automation Chrome busy with mapwatch screen).
+Not committed. To go live: Fodilu says commit, then merge to main and push (Vercel production branch = main).
+Open for Fodilu: real photo, LinkedIn URL, credentials, case studies when real; Praxis->Paraf rename still pending.
