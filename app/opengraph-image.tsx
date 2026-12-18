@@ -8,7 +8,7 @@ const SPRUCE = "#0B2B1F";
 const EVERGREEN = "#14704A";
 const ALPENGLOW = "#F7B49A";
 
-export const alt = "Athyn Labs: we build software that pays attention.";
+export const alt = "Athyn Labs: AI that holds up.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,9 +44,9 @@ export default async function Image() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-          <div style={{ fontFamily: "Bricolage", fontSize: 100, letterSpacing: "-0.045em" }}>We build software that</div>
+          <div style={{ fontFamily: "Bricolage", fontSize: 100, letterSpacing: "-0.045em" }}>AI that holds</div>
           <div style={{ fontFamily: "InstrumentSerif", fontSize: 120, color: EVERGREEN, letterSpacing: "-0.02em" }}>
-            pays attention.
+            up.
           </div>
         </div>
       </div>

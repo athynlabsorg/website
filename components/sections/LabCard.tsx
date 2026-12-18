@@ -11,9 +11,10 @@ export function LabCard({ product, widthPx, scaled }: { product: Product; widthP
   return (
     <article
       className={
-        scaled
+        (product.href ? "relative transition-colors hover:border-alpenglow " : "") +
+        (scaled
           ? "flex flex-col gap-[0.42cqw] rounded-lg border-[1.5px] border-contour bg-spruce px-[1.39cqw] pt-[1.11cqw] pb-[1.25cqw]"
-          : "flex flex-col gap-1.5 rounded-lg border-[1.5px] border-contour bg-spruce px-5 pt-4 pb-5"
+          : "flex flex-col gap-1.5 rounded-lg border-[1.5px] border-contour bg-spruce px-5 pt-4 pb-5")
       }
       style={scaled ? { width: `${(widthPx / 1440) * 100}cqw` } : undefined}
     >
@@ -23,7 +24,14 @@ export function LabCard({ product, widthPx, scaled }: { product: Product; widthP
       <h3
         className={`font-display leading-none font-extrabold tracking-[-0.03em] text-snow ${scaled ? "text-[max(26px,2.36cqw)]" : "text-[34px]"}`}
       >
-        <ContentText f={product.name} />
+        {product.href ? (
+          // The link covers the whole card (after:inset-0) so the card is one click target.
+          <a href={product.href} className="after:absolute after:inset-0 after:rounded-lg hover:underline">
+            <ContentText f={product.name} />
+          </a>
+        ) : (
+          <ContentText f={product.name} />
+        )}
       </h3>
       <p className={`text-fog ${scaled ? "line-clamp-5 text-[max(14px,1.11cqw)] leading-[1.5]" : "text-base leading-6"}`}>
         {product.body}

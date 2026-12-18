@@ -22,17 +22,18 @@ export type HomeContent = {
   hero: {
     line1: string;
     line2: string;
-    accent1: string;
-    accent2: string;
+    /** Italic accent after line2, on the same line as the map chip. */
+    accent: string;
     intro: string;
     primary: string;
     secondary: Link;
   };
-  services: {
+  doors: {
     heading: string;
     accent: string;
-    note: string;
-    cards: { icon: ServiceIconName; tone: "light" | "evergreen"; title: string; body: string }[];
+    cards: { icon: ServiceIconName; tone: "light" | "evergreen"; title: string; body: string; link: Link }[];
+    /** One line under the doors; its link opens the booking page. */
+    publicSector: { text: string; link: string };
   };
   process: {
     heading: string;
@@ -40,14 +41,11 @@ export type HomeContent = {
     steps: { label: string; title: string; body: string }[];
   };
   about: {
-    greeting: string;
     heading: string;
     accent: string;
-    /** A path under public/ (e.g. "/fodilu.jpg"). Hosted URLs need images.remotePatterns in next.config.ts. */
-    photo: Field<`/${string}` | null>;
-    initials: string;
     bio: Field<string>;
-    credentials: { figure: Field<string>; label: Field<string> }[];
+    /** Text of the link to site.linkedin. */
+    linkedinLabel: string;
   };
   // Lab cards sit on an absolutely positioned map: keep name ≤ 14, status ≤ 16, body ≤ 145 characters
   // (lib/copy-budget.ts; enforced by tests/copy-budget.test.ts).
@@ -55,7 +53,8 @@ export type HomeContent = {
     kicker: string;
     heading: string;
     accent: string;
-    products: { name: Field<string>; status: string; body: string }[];
+    /** href: optional page the card links to. */
+    products: { name: Field<string>; status: string; body: string; href?: string }[];
   };
   contact: { heading: string; accent: string; button: string; emailLead: string };
   footer: { tagline: string };
@@ -63,110 +62,110 @@ export type HomeContent = {
 
 export const home: HomeContent = {
   site: {
-    bookingUrl: "mailto:fodilu@athynlabs.com",
+    bookingUrl: "https://calendar.app.google/Xd3HRD7kNW7jc1oz7",
     email: "fodilu@athynlabs.com",
     legalName: "Athyn Labs",
+    linkedin: "https://www.linkedin.com/in/fodilu-akorede-a385a8100/",
   },
   nav: {
     links: [
-      { label: "Work with us", href: "/#services" },
+      { label: "Software", href: "/software" },
+      { label: "Firms", href: "/firms" },
       { label: "The lab", href: "/#lab" },
       { label: "About", href: "/#about" },
     ],
-    cta: "Start a project",
+    cta: "Book a call",
   },
   hero: {
-    line1: "We build software",
-    line2: "that",
-    accent1: "pays",
-    accent2: "attention.",
+    line1: "AI that",
+    line2: "holds",
+    accent: "up.",
     intro:
-      "Athyn Labs is a small engineering studio in Canada. We build AI systems for companies and public teams, and we grow our own products on the side.",
-    primary: "Start a project",
-    secondary: { label: "Peek inside the lab", href: "#lab" },
+      "Athyn Labs is an applied AI lab in Canada. We build AI systems that run in production, follow the rules of your industry, and come with proof that they work.",
+    primary: "Book a call",
+    secondary: { label: "See what we’ve built", href: "#lab" },
   },
-  services: {
-    heading: "Need a hand? Here’s what we’re",
-    accent: "good at.",
-    note: "You talk to the person writing the code, from the first call all the way to launch day.",
+  doors: {
+    heading: "Who we",
+    accent: "work with.",
     cards: [
       {
         icon: "agents",
         tone: "light",
-        title: "AI agents for real workflows",
-        body: "Intake, document processing, triage and reporting. Built with the guardrails and monitoring to run in production.",
+        title: "Software companies",
+        body: "Your AI agent needs to pass a customer’s security review, or it’s doing things you can’t explain. We test it, fix what breaks, and give you a report security teams accept.",
+        link: { label: "For software companies →", href: "/software" },
       },
       {
-        icon: "product",
-        tone: "light",
-        title: "Product engineering",
-        body: "Web and mobile products built to last. We scope a first release you can launch, then keep building as it grows.",
-      },
-      {
-        icon: "public",
+        icon: "files",
         tone: "evergreen",
-        title: "Public sector projects",
-        body: "Clear scopes, a fixed price you can take to procurement, and documentation your own team can run with.",
+        title: "Professional firms",
+        body: "Immigration, accounting, legal and clinical work runs on forms and files. We put AI on one workflow at a time, with a person approving every step and your clients’ data handled with care.",
+        link: { label: "For firms →", href: "/firms" },
       },
     ],
+    publicSector: { text: "Public sector team? We work to fixed scopes and fixed prices.", link: "Get in touch →" },
   },
   process: {
-    heading: "How a project",
-    accent: "goes.",
+    heading: "How we",
+    accent: "work.",
     steps: [
       {
         label: "Step 1",
-        title: "Plan it",
-        body: "A quick call, then a written plan with milestones and a price you can sign off on.",
+        title: "Build it",
+        body: "Working software every week, live in a test space you can use.",
       },
       {
         label: "Step 2",
-        title: "Build it",
-        body: "Working software every week, live in a test space you can click around in.",
+        title: "Prove it",
+        body: "Every system ships with tests and a plain report: what we tested, what failed, what we fixed.",
       },
       {
         label: "Step 3",
-        title: "Launch it",
-        body: "We ship, write everything down, and either hand you the keys or stay on to keep it running.",
+        title: "Hand it over",
+        body: "Clear documentation so your team can run it, or we stay on and run it for you.",
       },
     ],
   },
   about: {
-    greeting: "hi, I’m Fodilu",
-    heading: "The engineer you’ll actually",
-    accent: "work with.",
-    photo: null,
-    initials: "FA",
-    bio: "I’m a software engineer in Toronto. Athyn Labs is my studio, where I take on client work and build our own products. When you hire us, I’m the one on your calls and in your codebase.",
-    credentials: [],
+    heading: "Who’s",
+    accent: "behind it.",
+    bio: "Athyn Labs was founded by Fodilu Akorede, a software engineer in Toronto with 10 years of building backend and AI systems, including AI agents in banking and AI for clinics. When you work with us, the people who build your system are on your calls.",
+    linkedinLabel: "LinkedIn",
   },
   lab: {
-    kicker: "out in the lab…",
-    heading: "Three peaks we’re",
-    accent: "climbing.",
+    kicker: "we ship our own products too.",
+    heading: "Built in",
+    accent: "the lab.",
     products: [
       {
-        name: "Praxis",
+        name: "Paraf",
         status: "on the ascent",
-        body: "An AI clinic assistant that sits in on patient visits and writes the chart, notes and insurance forms. Clinicians get their evenings back.",
+        body: "AI that drafts clinical notes during the visit. The clinician reviews and initials every note before it counts.",
       },
       {
         name: "Agent Review",
         status: "at base camp",
-        body: "A second pair of eyes for your AI agents. It watches them in production and tells you what they did, and where they slipped.",
+        body: "Testing and evidence reports for AI agents, mapped to the OWASP and MITRE frameworks security teams use.",
       },
       {
         name: "Toren",
         status: "at base camp",
-        body: "A living map of your city. Know what’s happening right now at the spots you care about, before you head out.",
+        body: "A live map of your city: what’s happening right now at the places you care about.",
+      },
+      {
+        name: "MAP Watch",
+        status: "at base camp",
+        body: "Amazon price audits for brands whose products are sold below their minimum advertised price.",
+        href: "/price-audits",
       },
     ],
   },
   contact: {
     heading: "Tell us what you’re",
     accent: "building.",
-    button: "Email me",
+    button: "Book a call",
     emailLead: "or email",
   },
-  footer: { tagline: "Made with care in Canada." },
+  footer: { tagline: "Applied AI, built in Canada." },
 };

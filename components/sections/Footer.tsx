@@ -1,6 +1,7 @@
 import { ContentText, GroupPlaceholderTag } from "@/components/ContentText";
 import { LogoMark } from "@/components/art/LogoMark";
 import { home } from "@/content/home";
+import { linkProps } from "@/lib/links";
 import { val, type Field } from "@/lib/placeholder";
 
 /** Page footer; shares the contact section's evergreen ground so the two read as one block. */
@@ -17,13 +18,13 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <LogoMark variant="light" className="h-[22px] w-7 shrink-0" />
           <p className="text-[15px] text-mint-text">
-            <ContentText f={site.legalName} /> {footer.tagline}
+            <ContentText f={site.legalName} /> · {footer.tagline}
           </p>
         </div>
         <ul className="flex items-center gap-8 text-[15px] font-medium text-snow">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={val(l.f)} className="hover:underline">
+              <a href={val(l.f)} {...linkProps(val(l.f))} className="hover:underline">
                 {l.label}
               </a>
               <GroupPlaceholderTag fields={[l.f]} />

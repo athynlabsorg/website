@@ -1,4 +1,4 @@
-export type ServiceIconName = "agents" | "product" | "public";
+export type ServiceIconName = "agents" | "product" | "files";
 
 export function ServiceIcon({ name }: { name: ServiceIconName }) {
   const common = { width: 56, height: 56, viewBox: "0 0 56 56", "aria-hidden": true } as const;
@@ -26,12 +26,13 @@ export function ServiceIcon({ name }: { name: ServiceIconName }) {
       </svg>
     );
   }
+  // files: drawn for the evergreen card, so its strokes are snow.
   return (
     <svg {...common}>
-      <path d="M6 20 L28 7 L50 20 Z" className="fill-alpenglow stroke-snow" strokeWidth="2.5" strokeLinejoin="round" />
-      <g fill="none" className="stroke-snow" strokeWidth="2.5" strokeLinecap="round">
-        <path d="M13 25 V43 M23 25 V43 M33 25 V43 M43 25 V43" />
-        <path d="M6 49 H50" />
+      <path d="M8 13 H30 L36 19 V51 H8 Z" fill="none" className="stroke-snow" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M20 5 H42 L48 11 V43 H20 Z" className="fill-alpenglow stroke-snow" strokeWidth="2.5" strokeLinejoin="round" />
+      <g fill="none" className="stroke-spruce" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M26 18 H41 M26 25 H41 M26 32 H35" />
       </g>
     </svg>
   );

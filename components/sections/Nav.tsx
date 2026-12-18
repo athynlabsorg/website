@@ -15,7 +15,7 @@ export function Nav() {
         </span>
       </Link>
       <nav aria-label="Main" className="flex items-center gap-9">
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {nav.links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="text-base font-medium hover:text-evergreen">

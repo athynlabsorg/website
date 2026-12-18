@@ -17,12 +17,11 @@ export function Hero() {
         <span className="flex items-center gap-[0.21em]">
           <span>{hero.line2}</span>{" "}
           <MapChip className="h-[0.76em] w-[1.97em] shrink-0 -rotate-3" />
-          <span className={accent}>{hero.accent1}</span>
-        </span>{" "}
-        <span className={`block leading-[1.03] ${accent}`}>{hero.accent2}</span>
+          <span className={accent}>{hero.accent}</span>
+        </span>
       </h1>
 
-      <div className="mt-10 flex max-w-[470px] flex-col gap-7 lg:-mt-12 lg:ml-auto">
+      <div className="mt-10 flex max-w-[470px] flex-col gap-7 lg:mt-8 lg:ml-auto">
         <p className="text-lg leading-[1.55] md:text-xl md:leading-[30px]">{hero.intro}</p>
         <div className="flex flex-wrap items-center gap-6">
           <CtaLink href={val(site.bookingUrl)} tone="spruce">

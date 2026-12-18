@@ -30,10 +30,10 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://athynlabs.com"),
-  title: "Athyn Labs | Software that pays attention",
+  title: "Athyn Labs | AI that holds up",
   description: home.hero.intro,
   openGraph: {
-    title: "Athyn Labs | Software that pays attention",
+    title: "Athyn Labs | AI that holds up",
     description: home.hero.intro,
     url: "/",
     siteName: "Athyn Labs",

@@ -4,11 +4,12 @@ import { DrawOnView } from "@/components/DrawOnView";
 import { LabCard } from "@/components/sections/LabCard";
 import { home } from "@/content/home";
 
-/** Card width (px at 1440) and side of the flag each card sits on, from Paper v3. */
+/** Card width (px at 1440) and side of the flag each card sits on: the first three from Paper v3, the fourth added 2026-12-18. */
 const LAYOUT = [
   { widthPx: 310, side: "right" },
   { widthPx: 380, side: "right" },
   { widthPx: 380, side: "left" },
+  { widthPx: 310, side: "right" },
 ] as const;
 
 // Flag artwork is 32×40 with its base dot at (16,36); gap between flag and card is 18 (all px at 1440).

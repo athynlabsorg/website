@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { linkProps } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const tones = {
@@ -12,7 +13,7 @@ const sizes = {
   lg: "px-8 py-5 text-[19px] shadow-offset",
 } as const;
 
-/** shadcn button styling on a plain link: 2px border, hard offset shadow, subtle press. */
+/** shadcn button styling on a plain link: 2px border, hard offset shadow, subtle press. External hrefs open in a new tab. */
 export function CtaLink({
   href,
   tone,
@@ -29,6 +30,7 @@ export function CtaLink({
   return (
     <a
       href={href}
+      {...linkProps(href)}
       className={cn(
         buttonVariants(),
         "h-auto rounded-[10px] border-2 font-body font-semibold transition-transform duration-[120ms]",

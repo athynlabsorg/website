@@ -7,6 +7,6 @@ describe("hero headline", () => {
     const html = renderToStaticMarkup(<Hero />);
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
     const text = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    expect(text).toBe("We build software that pays attention.");
+    expect(text).toBe("AI that holds up.");
   });
 });

@@ -5,7 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Lab } from "@/components/sections/Lab";
 import { Nav } from "@/components/sections/Nav";
 import { Process } from "@/components/sections/Process";
-import { Services } from "@/components/sections/Services";
+import { Doors } from "@/components/sections/Doors";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Services />
+        <Doors />
         <Process />
         <About />
         <Lab />

@@ -1,6 +1,9 @@
-const BLOB = "M0,-100 C60,-100 110,-50 105,5 C100,60 50,95 -5,92 C-65,88 -110,45 -100,-10 C-92,-60 -55,-100 0,-100 Z";
+export const BLOB = "M0,-100 C60,-100 110,-50 105,5 C100,60 50,95 -5,92 C-65,88 -110,45 -100,-10 C-92,-60 -55,-100 0,-100 Z";
 
-/** Topographic map behind the lab section (1440×880). Peaks: Praxis (420,520), Agent Review (960,400), Toren (1210,660). */
+/**
+ * Topographic map behind the lab section (1440×880). Peaks: Paraf (420,520), Agent Review (960,400), Toren (1210,660),
+ * and MAP Watch (1010,170), reached by a spur off the trail at Agent Review so it sits in the free top-right corner.
+ */
 export function LabContours({
   className,
   preserveAspectRatio,
@@ -11,7 +14,7 @@ export function LabContours({
   /** Unique per instance: the dotted trail is revealed through a solid mask path (data-trail). */
   maskId: string;
 }) {
-  const TRAIL = "M420 520 C560 520 700 380 960 400 S1150 560 1210 660";
+  const TRAIL = "M420 520 C560 520 700 380 960 400 S1150 560 1210 660 M960 400 C930 320 990 250 1010 170";
   return (
     <svg viewBox="0 0 1440 880" className={className} preserveAspectRatio={preserveAspectRatio} aria-hidden="true">
       <g fill="none" className="stroke-contour-outer" strokeWidth="1.4">
@@ -42,6 +45,12 @@ export function LabContours({
           <path transform="scale(0.72)" d={BLOB} />
           <path transform="scale(0.36)" d={BLOB} />
         </g>
+        <g transform="translate(1010 170) rotate(-35)">
+          <path transform="scale(1.2)" d={BLOB} />
+          <path transform="scale(0.82)" d={BLOB} />
+          <path transform="scale(0.46)" d={BLOB} />
+          <path transform="scale(0.16)" d={BLOB} />
+        </g>
       </g>
       <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="880">
         <path data-trail d={TRAIL} fill="none" stroke="white" strokeWidth="8" strokeLinecap="round" />
@@ -63,4 +72,5 @@ export const PEAKS = [
   { x: 420, y: 520 },
   { x: 960, y: 400 },
   { x: 1210, y: 660 },
+  { x: 1010, y: 170 },
 ] as const;
