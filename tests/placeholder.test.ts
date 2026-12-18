@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { collectPlaceholders, isPh, ph, placeholderGuard, val } from "@/lib/placeholder";
+import { firms } from "@/content/firms";
 import { home } from "@/content/home";
+import { software } from "@/content/software";
 
 describe("ph / val / isPh", () => {
   it("wraps a value and unwraps it", () => {
@@ -27,6 +29,10 @@ describe("collectPlaceholders", () => {
   });
   it("real content has no placeholders (production served them unlabelled on 2026-12-14)", () => {
     expect(collectPlaceholders(home)).toEqual([]);
+  });
+  it("door pages have no placeholders or [LATER] lines (2026-12-18 copy: leave LATER items out entirely)", () => {
+    expect(collectPlaceholders({ software, firms })).toEqual([]);
+    expect(JSON.stringify({ home, software, firms })).not.toMatch(/LATER|TODO|TBD/);
   });
   it("does not flag the true 'CA / incorporated' credential", () => {
     const paths = collectPlaceholders(home);
