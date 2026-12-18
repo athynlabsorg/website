@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # AGENTS.md
 
 ## Project
-Marketing website for Athyn Labs, a Canadian software studio. Its main job is to win contract work from business and public-sector buyers, and it shows the lab products (Praxis, Agent Review, Toren) as proof.
+Marketing website for Athyn Labs, an applied AI lab in Canada with doors for different buyers: software companies (/software) and professional firms (/firms), plus a public sector line. Every "Book a call" opens the Google Calendar booking page. The lab products (Paraf, Agent Review, Toren, MAP Watch) are the proof. Positioning: `../brand/positioning/2026-12-18-positioning.md`; approved copy: `../brand/positioning/2026-12-18-site-copy.md`.
 
 **Stack:** Next.js (App Router, TypeScript) + Tailwind v4 + shadcn/ui, deployed on Vercel at athynlabs.com
 **Status:** Active development (pre-scaffold)
@@ -59,8 +59,9 @@ Marketing website for Athyn Labs, a Canadian software studio. Its main job is to
 
 - **Placeholders must never ship.** All copy lives in the content module; placeholders are flagged, show a dashed tag in dev, and fail `VERCEL_ENV=production` builds.
 - **No AI tells in copy:** no em dashes, no "not X, just Y", no numbered mono eyebrow labels.
-- **No compliance or privacy claims about Praxis.** It is described only as "in development".
-- **Caveat handwriting appears in exactly two places:** the lab map and the About greeting.
+- **No compliance or privacy claims about Paraf** (formerly Praxis) beyond the approved copy. No usage numbers until they're real.
+- **`[LATER]` lines in the copy file never ship**, not even as placeholders. Leave them out until the proof exists.
+- **Caveat handwriting appears only on the lab map** (kicker and card statuses). The About greeting was removed on 2026-12-18.
 - Match Paper "Home — v3" closely. Tokens and coordinates are in spec §6.
 
 ---

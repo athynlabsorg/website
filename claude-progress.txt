@@ -49,3 +49,29 @@ Verified: tsc, eslint, vitest 31/31, VERCEL_ENV=production npm run build PASS, n
 no placeholder strings served, smoke PASS. Not checked visually (automation Chrome busy with mapwatch screen).
 Not committed. To go live: Fodilu says commit, then merge to main and push (Vercel production branch = main).
 Open for Fodilu: real photo, LinkedIn URL, credentials, case studies when real; Praxis->Paraf rename still pending.
+Committed as d7aa9b1, c056c32, 0d99ec5 on dev. last-logged: 0d99ec5
+
+--- SESSION 2026-12-18 (positioning rebuild) ---
+Built from athynlabs/handoffs/2026-12-18-positioning-rebuild.md, copy word for word from brand/positioning/2026-12-18-site-copy.md.
+Homepage: hero "AI that holds up." (headline A) + Book a call (booking link, new tab) / See what we've built (#lab);
+Services -> Doors section (components/sections/Doors.tsx: Software companies -> /software, Professional firms -> /firms,
+new "files" icon replaces the public icon, public sector line with Get in touch -> booking); How we work (Build it /
+Prove it / Hand it over); About -> "Who's behind it" with founder bio, LinkedIn link, no photo: FA initials replaced by
+components/art/Summit.tsx (contour rings + flag), Caveat greeting removed; Lab -> "Built in the lab", 4 cards: Paraf,
+Agent Review, Toren, MAP Watch (whole card links to /price-audits). 4th peak at (1010,170) in the free top-right of the
+map, reached by a trail spur off Agent Review; overlap-checked at 1280/1440. Contact: Book a call + email. Footer
+"Athyn Labs · Applied AI, built in Canada." + LinkedIn. Nav: Software, Firms, The lab, About (lg+), CTA Book a call.
+New pages /software, /firms (content/*.ts + components/DoorPage.tsx); packages table becomes one card per package below md.
+lib/links.ts: external hrefs get target=_blank rel="noopener noreferrer" (CtaLink applies it automatically).
+Site title / OG image now "AI that holds up". Sitemap lists all 4 pages. Hero intro moved below the headline on lg
+(it overlapped "up." at 1280).
+Tests: tests/links.test.tsx (booking links + new tab); placeholder/copy-lint extended to door pages; hero test updated;
+tests/content-types.test.ts deleted (about.photo no longer exists). Smoke test now checks "holds", booking link, and the
+3 subpages.
+Verified: vitest 39/39, tsc, eslint, VERCEL_ENV=production build, next start: 4 pages 200, every booking link new-tab,
+booking URL resolves to Google Calendar; screenshots at 1440 + 390 of all 4 pages checked by eye; no horizontal
+overflow at 390/768/1024/1280/1440. Feature content-004 marked passing.
+NOT committed (waiting for Fodilu). Visual sign-off from Fodilu needed before it goes live.
+Open for Fodilu: /price-audits still speaks as "I / my studio" while the rest of the site says "we". Step titles
+render without the copy file's trailing periods ("Build it"), matching the old design.
+NEXT PRIORITY: Fodilu reviews screenshots -> says commit -> merge dev to main and push (Vercel production = main).

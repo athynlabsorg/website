@@ -336,5 +336,21 @@
     "passes": false,
     "verified_by": null,
     "notes": "Blocked on Fodilu's content (spec §10) and DNS."
+  },
+  {
+    "id": "content-004",
+    "category": "content",
+    "priority": 25,
+    "description": "Site rebuilt around the 2026-12-18 positioning: applied AI lab with doors for software companies and professional firms; every 'Book a call' opens the booking page",
+    "steps": [
+      "Homepage: hero 'AI that holds up.', Who we work with (two door cards + public sector line), How we work, Who's behind it (no photo, LinkedIn), Built in the lab (4 cards, MAP Watch links to /price-audits), contact Book a call + email, footer tagline",
+      "/software and /firms render the approved copy word for word with no [LATER] lines",
+      "Every booking link goes to calendar.app.google/Xd3HRD7kNW7jc1oz7 in a new tab with rel=noopener noreferrer",
+      "tsc, eslint, vitest, VERCEL_ENV=production npm run build and smoke-test pass",
+      "/, /software, /firms, /price-audits return 200; no horizontal overflow at 390/768/1024/1280/1440; lab map cards don't overlap at 1280 and 1440"
+    ],
+    "passes": true,
+    "verified_by": "2026-12-18: vitest 39/39 (tests/links.test.tsx, placeholder + copy-lint extended to door pages), tsc, eslint, VERCEL_ENV=production build, next start curl (4 pages 200, all booking links new-tab), chrome-devtools screenshots 1440 + 390 for all 4 pages, bounding-box overlap check on lab map at 1280/1440, iframe overflow sweep at 5 widths. Visual sign-off from Fodilu still pending before it goes live.",
+    "notes": "Handoff athynlabs/handoffs/2026-12-18-positioning-rebuild.md; copy athynlabs/brand/positioning/2026-12-18-site-copy.md."
   }
 ]

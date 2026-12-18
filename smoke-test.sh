@@ -1,6 +1,6 @@
 #!/bin/bash
 # smoke-test.sh — Verify the Athyn Labs website is in a working state (< 30s).
-# Critical flow: the homepage renders with the hero and a working primary CTA.
+# Critical flow: the homepage renders with the hero and a working booking CTA; the buyer pages respond.
 
 FAILED=0
 PASS="✓"
@@ -25,8 +25,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 check "Next.js app scaffolded (package.json)" "test -f '$SCRIPT_DIR/package.json'"
 check "Homepage responds 200 at $URL" "curl -sf '$URL'"
-check "Hero headline renders ('pays attention')" "curl -sf '$URL' | grep -qi 'pays'"
-check "Primary CTA 'Start a project' present" "curl -sf '$URL' | grep -q 'Start a project'"
+check "Hero headline renders ('AI that holds up')" "curl -sf '$URL' | grep -q 'holds'"
+check "Primary CTA 'Book a call' goes to the booking page" "curl -sf '$URL' | grep -q 'calendar.app.google/Xd3HRD7kNW7jc1oz7'"
+check "Door page /software responds 200" "curl -sf '$URL/software'"
+check "Door page /firms responds 200" "curl -sf '$URL/firms'"
+check "/price-audits responds 200" "curl -sf '$URL/price-audits'"
 check "Typecheck passes" "cd '$SCRIPT_DIR' && npx --no-install tsc --noEmit"
 
 # --- Harness: progress log is up to date ---
