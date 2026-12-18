@@ -71,7 +71,7 @@ tests/content-types.test.ts deleted (about.photo no longer exists). Smoke test n
 Verified: vitest 39/39, tsc, eslint, VERCEL_ENV=production build, next start: 4 pages 200, every booking link new-tab,
 booking URL resolves to Google Calendar; screenshots at 1440 + 390 of all 4 pages checked by eye; no horizontal
 overflow at 390/768/1024/1280/1440. Feature content-004 marked passing.
-NOT committed (waiting for Fodilu). Visual sign-off from Fodilu needed before it goes live.
+Committed on dev as 141b694, 75609e7, fc53a09 (not pushed). last-logged: fc53a09
 Open for Fodilu: /price-audits still speaks as "I / my studio" while the rest of the site says "we". Step titles
 render without the copy file's trailing periods ("Build it"), matching the old design.
-NEXT PRIORITY: Fodilu reviews screenshots -> says commit -> merge dev to main and push (Vercel production = main).
+NEXT PRIORITY: Fodilu merges dev to main and pushes (Vercel production = main).
